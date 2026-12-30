@@ -14,7 +14,7 @@ ARG HTML_THEME_REPO=https://github.com/isaqb-org/html-theme
 ARG HTML_THEME_REF=329b69f65dff5fd44453a7a146a987e206fd8c5e
 
 RUN apk add --no-cache build-base git \
- && gem install --no-document asciidoctor:2.0.26 asciidoctor-pdf:2.3.27 \
+ && gem install --no-document asciidoctor:2.0.26 asciidoctor-pdf:2.3.28 \
  && for d in "pdf-theme:$PDF_THEME_REPO:$PDF_THEME_REF" "html-theme:$HTML_THEME_REPO:$HTML_THEME_REF"; do \
       name="${d%%:*}"; rest="${d#*:}"; repo="${rest%:*}"; ref="${rest##*:}"; \
       git init "/opt/isaqb/$name" \
