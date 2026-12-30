@@ -182,6 +182,7 @@ render() {
       -a favicon="$HTML_THEME_OUT_DIR/favicon.png" \
       -a docinfodir="$HTML_THEME_DIR" \
       -a docinfo=shared \
+      -a iconfont-remote! \
       -a "document-version=$docver"
     # shellcheck disable=SC2086 # intentional word-splitting: *_OPTS may hold multiple CLI flags
     set -- "$@" $ASCIIDOCTOR_COMMON_OPTS $ASCIIDOCTOR_HTML_OPTS
