@@ -162,6 +162,11 @@ render() {
       mkdir -p "$OUT/$HTML_THEME_OUT_DIR"
       cp "$HTML_THEME_DIR/isaqb-theme.js" "$OUT/$HTML_THEME_OUT_DIR/"
     }
+    # Brand tokens from atrium, @imported by the theme CSS
+    [ -f "$OUT/$HTML_THEME_OUT_DIR/isaqb-brand-tokens.css" ] || [ ! -f "$HTML_THEME_DIR/isaqb-brand-tokens.css" ] || {
+      mkdir -p "$OUT/$HTML_THEME_OUT_DIR"
+      cp "$HTML_THEME_DIR/isaqb-brand-tokens.css" "$OUT/$HTML_THEME_OUT_DIR/"
+    }
     [ -f "$OUT/$HTML_THEME_OUT_DIR/favicon.png" ] || [ ! -f "$HTML_THEME_DIR/favicon.png" ] || {
       mkdir -p "$OUT/$HTML_THEME_OUT_DIR"
       cp "$HTML_THEME_DIR/favicon.png" "$OUT/$HTML_THEME_OUT_DIR/"
