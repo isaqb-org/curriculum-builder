@@ -2036,37 +2036,74 @@ h2 {
 }
 
 /* === SECTION: THEME TOGGLE ===
-   Part of the title band: at the top right of the page (isaqb-theme.js appends it to <body>), so it
-   scrolls away with the band. Ink with a White symbol in both colour schemes, like the band's title:
-   Ink on the gradient at least 5.50:1 (Flame), the symbol 17.45:1. Hover and focus in Teal, as on
-   the band's light ground. */
+   Round, icon only, in the manner of isaqb.org's White button (.btn-white), at the top right of the
+   title band: isaqb-theme.js puts it first into #header, so it is anchored to the title column and
+   scrolls away with the band. In dark mode Ink with a White icon, like the logo panel beside it. */
 #theme-toggle {
   position: absolute;
-  top: var(--space-4);
-  right: var(--space-4);
-  z-index: 1100;
+  top: var(--isaqb-space-32);
+  right: 0;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 44px;
   height: 44px;
   padding: 0;
-  border: none;
-  border-radius: 999px;
-  background: var(--isaqb-ink);
-  color: var(--isaqb-white);
-  font-size: 1.35rem;
-  line-height: 1;
+  border: 2px solid transparent;
+  border-radius: var(--isaqb-radius-button);
+  background: var(--isaqb-white);
+  color: var(--isaqb-ink);
+  box-shadow: var(--isaqb-shadow-tile);
   cursor: pointer;
   transition: background-color 150ms ease;
 }
 
+#theme-toggle svg {
+  flex: none;
+}
+
 #theme-toggle:hover {
-  background: var(--isaqb-teal);
+  background: var(--isaqb-mist);
 }
 
 #theme-toggle:focus-visible {
-  outline-color: var(--isaqb-teal);
+  outline: 3px solid var(--isaqb-teal);
+  outline-offset: 3px;
+}
+
+/* Narrow screens: the header's side padding does not apply to the button, so it keeps 24px to the edge */
+@media (max-width: 840px) {
+  #theme-toggle {
+    right: var(--isaqb-space-24);
+  }
+}
+
+/* Wide layout: the band holds no logo, so the title would run under the button */
+@media only screen and (min-width: 1280px) {
+  body.toc2 #header > h1 {
+    padding-right: calc(44px + var(--isaqb-space-24));
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #theme-toggle {
+    background: var(--isaqb-ink);
+    color: var(--isaqb-white);
+  }
+
+  :root:not([data-theme="light"]) #theme-toggle:hover {
+    background: var(--isaqb-navy);
+  }
+}
+
+:root[data-theme="dark"] #theme-toggle {
+  background: var(--isaqb-ink);
+  color: var(--isaqb-white);
+}
+
+:root[data-theme="dark"] #theme-toggle:hover {
+  background: var(--isaqb-navy);
 }
 
 /* === SECTION: MOBILE === */
