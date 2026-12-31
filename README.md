@@ -86,6 +86,13 @@ The few per-curriculum keys (the native equivalent of the old `build.gradle` `ex
 Precedence (highest first): `docker run -e` environment > repo `build.config` > baked default.
 CI sets the version separately via `RELEASE_VERSION`.
 
+### HTML footer
+
+The HTML footer (version, links) and the Plausible analytics snippet come from the
+`html-theme` docinfo files. The builder switches off Asciidoctor's own footer (`nofooter`);
+the theme footer shows `Version {document-version}`, e.g. `2025.1-EN-20261231` for a release
+or `LocalBuild-EN-20261231` for a local build.
+
 ### Markdown output
 
 By default (`FORMATS="pdf html md"`) the build also produces `build/<CURRICULUM_FILE>-<lang>.md`,

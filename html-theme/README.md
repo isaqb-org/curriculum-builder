@@ -19,7 +19,6 @@ this theme (the curriculum-builder does both):
 - `docinfo.html` (`<head>`): Plausible analytics, cookie-free. The script loads only on
   `public.isaqb.org`, so local builds, downloaded copies and other sites using this theme send
   nothing.
-- `docinfo-footer.html` (end of `<body>`): the page footer with version, Git commit and build
-  date, links to About iSAQB, imprint and privacy policy, and the theme script. It expects the
-  attributes `release-version` and `build-commit-html` from the builder, and
-  Asciidoctor's own footer switched off (`nofooter`).
+- `docinfo-footer.html` (end of `<body>`): the page footer with the version
+  (`{document-version}`, set by the builder), links to About iSAQB, imprint and privacy
+  policy, and the theme script. It expects Asciidoctor's own footer switched off (`nofooter`).
