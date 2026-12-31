@@ -27,8 +27,9 @@ that image and need nothing else installed locally.
     in sync.
   - `markdown-converter.rb` — an Asciidoctor converter (backend `markdown`) that writes GitHub
     Flavored Markdown. See [Markdown output](#markdown-output).
-- **`pdf-theme` and `html-theme`** — cloned from their `main` branch into `/opt/isaqb`, so
-  curriculum repos no longer need the theme submodules.
+- **`pdf-theme/` and `html-theme/`** — the PDF and HTML themes, part of this repo and copied
+  into `/opt/isaqb`, so curriculum repos no longer need the theme submodules. They used to live
+  in the repos `isaqb-org/pdf-theme` and `isaqb-org/html-theme`, which hold their history.
 - **`build.sh`** — the render matrix (format × language × suffix); the in-image `ENTRYPOINT`.
   Formats: `pdf`, `html`, `md`.
 - **`build.config`** — baked as the default config; a curriculum's own `build.config` overrides it.
@@ -155,7 +156,7 @@ tags (plus manual `workflow_dispatch`). The build/publish split is deliberate:
 
 Renovate (`renovate.json`, extending the `isaqb-org/renovate-config` preset) keeps the pinned
 base image and gems current. Merge a bump, cut a release tag, and a fresh digest is published.
-Themes are not pinned — they track `main` and refresh on each rebuild.
+Theme changes are made in `html-theme/` and `pdf-theme/` here and ship with the next release.
 
 ## Local image build (development)
 
@@ -164,9 +165,6 @@ docker build -t ghcr.io/isaqb-org/curriculum-builder:dev .
 
 # build for a specific platform:
 docker build --platform linux/arm64 -t ghcr.io/isaqb-org/curriculum-builder:dev .
-
-# override a theme ref or repo while developing:
-docker build --build-arg PDF_THEME_REF=some-branch -t ghcr.io/isaqb-org/curriculum-builder:dev .
 ```
 
 ## Parity with the legacy Gradle build
