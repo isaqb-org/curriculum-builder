@@ -3,8 +3,11 @@ HTML Theme for all asciidoc files
 
 ## Brand
 
-The theme follows the iSAQB brand guide (1.3). Dark mode is the one deliberate exception, until
-isaqb.org has a dark theme; it uses palette colours only.
+The theme follows the iSAQB brand guide (1.3), with two deliberate exceptions:
+
+- Dark mode, until isaqb.org has a dark theme. It uses palette colours only.
+- Line length: the content column is about 100 characters wide (`100ch`) instead of the guide's
+  55 to 75, so curricula make use of wide screens.
 
 - `isaqb-brand-tokens.css`: the brand tokens, generated in atrium and copied unchanged from the
   isaqb.org source (`src/styles/isaqb-brand-tokens.css`). Never edit it here: when atrium changes
