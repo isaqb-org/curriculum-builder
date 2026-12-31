@@ -157,6 +157,13 @@ sup {
   top: -0.5em;
 }
 
+/* In links: raise with vertical-align, not by shifting. A shifted element takes its piece of the
+   link's underline along, so the line would jump up under a ® or a footnote number. */
+a sup {
+  position: static;
+  vertical-align: super;
+}
+
 sub {
   bottom: -0.25em;
 }
@@ -178,8 +185,9 @@ table {
 
 /* === SECTION: TOKENS ===
    Every colour is a brand token (isaqb-brand-tokens.css), in the role the brand guide gives it.
-   No other colour values, no lighter or darker variants. Dark mode (see DARK MODE) is the one deliberate
-   exception to the guide, until isaqb.org has a dark theme; it, too, uses palette colours only. */
+   No other colour values, no lighter or darker variants. Deliberate exceptions to the guide: dark mode
+   (see DARK MODE), until isaqb.org has a dark theme, palette colours only; and the column of about
+   100 characters instead of 55 to 75 (see ISAQB SITE OVERRIDES). */
 :root {
   --header-logo: url("images/isaqb-logo.png"); /* logo in the title band and at the top of the TOC sidebar */
   --header-logo-panel: var(--isaqb-white);     /* the logo never stands straight on colour: its panel */
@@ -698,6 +706,13 @@ kbd kbd:last-child {
   font-size: 0.6em;
 }
 
+/* A title without a highlighted part (no <strong>, e.g. public.isaqb.org): all of it at H1 size */
+#header > h1:not(:has(strong)) {
+  font-size: var(--isaqb-text-h1);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
 /* The version, pulled up into the band below the title */
 #header .details {
   position: relative;
@@ -727,7 +742,8 @@ html, body {
 }
 
 @media (max-width: 543px) {
-  #header > h1 strong {
+  #header > h1 strong,
+  #header > h1:not(:has(strong)) {
     font-size: 2rem;
     line-height: 1.2;
   }
@@ -794,8 +810,24 @@ div .details br {
   border-left: 2px solid var(--color-line);
 }
 
-#toc ul.sectlevel1 ul {
-  padding-left: var(--space-3);
+/* Sub-lists are not indented themselves: the indent goes into the link's padding, so the bar of the
+   current entry stays on the grey line at every level. */
+#toc ul.sectlevel1 ul,
+#toc.toc2 ul.sectlevel1 ul {
+  margin-left: 0;
+  padding-left: 0;
+}
+
+#toc ul.sectlevel1 ul a {
+  padding-left: calc(14px + var(--space-3));
+}
+
+#toc ul.sectlevel1 ul ul a {
+  padding-left: calc(14px + 2 * var(--space-3));
+}
+
+#toc ul.sectlevel1 ul ul ul a {
+  padding-left: calc(14px + 3 * var(--space-3));
 }
 
 @media only screen and (min-width: 1280px) {
@@ -1824,16 +1856,13 @@ h2 {
   color: var(--color-heading);
 }
 
-/* Reading text about 70 characters wide (brand guide: 55 to 75); tables, listings and images keep the full width */
-#content .paragraph, #content .ulist, #content .olist, #content .dlist, #content .quoteblock,
-#content .admonitionblock, #content .sidebarblock {
-  max-width: var(--isaqb-width-reading);
-}
-
+/* Column about 100 characters wide, on purpose: a deliberate exception to the brand guide's 55 to 75
+   (decided 2026-12-31), so curricula use wide screens. ch scales with the font size. Text, tables and
+   listings share the column; 32px side padding keeps it off the TOC sidebar and the window edge. */
 #header, #content, #footnotes {
-  max-width: 800px;
-  padding-left: 0;
-  padding-right: 0;
+  max-width: calc(100ch + 2 * var(--isaqb-space-32));
+  padding-left: var(--isaqb-space-32);
+  padding-right: var(--isaqb-space-32);
 }
 
 #content ul {
@@ -1931,15 +1960,16 @@ h2 {
     margin: 0.25rem 0 1.5rem;
   }
 
-  /* the fixed TOC (20em) shifts the content column: keep the band flush with the window */
+  /* The fixed TOC (20em of the body text) shifts the content column by half of it: keep the band flush
+     with the window. Not 10em here: em would be the title's font size, not the body's. */
   body.toc2 #header > h1::after {
-    left: calc(50% - 50vw - 10em);
-    right: calc(50% - 50vw + 10em);
+    left: calc(50% - 50vw - 10 * var(--isaqb-text-reading));
+    right: calc(50% - 50vw + 10 * var(--isaqb-text-reading));
   }
 
   body.toc2.toc-right #header > h1::after {
-    left: calc(50% - 50vw + 10em);
-    right: calc(50% - 50vw - 10em);
+    left: calc(50% - 50vw + 10 * var(--isaqb-text-reading));
+    right: calc(50% - 50vw - 10 * var(--isaqb-text-reading));
   }
 }
 
@@ -2042,7 +2072,7 @@ h2 {
 #theme-toggle {
   position: absolute;
   top: var(--isaqb-space-32);
-  right: 0;
+  right: var(--isaqb-space-32); /* the column's side padding */
   z-index: 2;
   display: inline-flex;
   align-items: center;
