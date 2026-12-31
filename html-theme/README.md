@@ -1,6 +1,18 @@
 # html-theme
 HTML Theme for all asciidoc files
 
+## Brand
+
+The theme follows the iSAQB brand guide (1.3). Dark mode is the one deliberate exception, until
+isaqb.org has a dark theme; it uses palette colours only.
+
+- `isaqb-brand-tokens.css`: the brand tokens, generated in atrium and copied unchanged from the
+  isaqb.org source (`src/styles/isaqb-brand-tokens.css`). Never edit it here: when atrium changes
+  something, copy the file again. `isaqb-theme.css` imports it and uses only its colours.
+- `fonts/`: Montserrat 400, 400 italic, 600, 700 and 700 italic as WOFF2, Latin and Latin Extended,
+  from `@fontsource/montserrat` 5.3.1 (the version isaqb.org uses). Licence: SIL Open Font
+  License, `fonts/LICENSE-montserrat.txt`.
+
 ## Themed images
 
 Add `role=theme-swap` (AsciiDoc) or `class="theme-swap"` (HTML) to an image and
