@@ -166,6 +166,11 @@ render() {
       mkdir -p "$OUT/$HTML_THEME_OUT_DIR"
       cp "$HTML_THEME_DIR/favicon.png" "$OUT/$HTML_THEME_OUT_DIR/"
     }
+    # Theme images (e.g. the header logo), referenced relative to the CSS
+    [ -d "$OUT/$HTML_THEME_OUT_DIR/images" ] || [ ! -d "$HTML_THEME_DIR/images" ] || {
+      mkdir -p "$OUT/$HTML_THEME_OUT_DIR"
+      cp -r "$HTML_THEME_DIR/images" "$OUT/$HTML_THEME_OUT_DIR/"
+    }
 
     copy_images
 
@@ -177,6 +182,7 @@ render() {
       -a favicon="$HTML_THEME_OUT_DIR/favicon.png" \
       -a docinfodir="$HTML_THEME_DIR" \
       -a docinfo=shared \
+      -a iconfont-remote! \
       -a "document-version=$docver"
     # shellcheck disable=SC2086 # intentional word-splitting: *_OPTS may hold multiple CLI flags
     set -- "$@" $ASCIIDOCTOR_COMMON_OPTS $ASCIIDOCTOR_HTML_OPTS

@@ -1,6 +1,6 @@
 # Base image pinned to an explicit version + multi-arch manifest digest.
 # Renovate's Docker manager keeps both the tag and the digest current.
-FROM ruby:4.0.10-alpine3.24@sha256:da0116fbea65c7c2f0c9d1c2d4e1e6932df1e9282683d9c4d7123f29323a2c67 AS builder
+FROM ruby:4.1.0-alpine3.24@sha256:cca515f22ca9f8ca59a9b628da72b655a61d410508b852bad93496cde9800d4e AS builder
 ENV GEM_HOME=/opt/gems
 ENV PATH=$GEM_HOME/bin:$PATH
 
@@ -11,10 +11,10 @@ ARG PDF_THEME_REPO=https://github.com/isaqb-org/pdf-theme
 ARG PDF_THEME_REF=ccf2db3f350e3f254d9807bd80b8611617221f0b
 ARG HTML_THEME_REPO=https://github.com/isaqb-org/html-theme
 # renovate: currentValue=main
-ARG HTML_THEME_REF=c93cd7debbe4c9116a379394229105ef5a65f0b7
+ARG HTML_THEME_REF=329b69f65dff5fd44453a7a146a987e206fd8c5e
 
 RUN apk add --no-cache build-base git \
- && gem install --no-document asciidoctor:2.0.26 asciidoctor-pdf:2.3.27 \
+ && gem install --no-document asciidoctor:2.0.26 asciidoctor-pdf:2.3.28 \
  && for d in "pdf-theme:$PDF_THEME_REPO:$PDF_THEME_REF" "html-theme:$HTML_THEME_REPO:$HTML_THEME_REF"; do \
       name="${d%%:*}"; rest="${d#*:}"; repo="${rest%:*}"; ref="${rest##*:}"; \
       git init "/opt/isaqb/$name" \
@@ -23,7 +23,7 @@ RUN apk add --no-cache build-base git \
     done \
  && rm -rf /opt/isaqb/pdf-theme/.git /opt/isaqb/html-theme/.git
 
-FROM ruby:4.0.10-alpine3.24@sha256:da0116fbea65c7c2f0c9d1c2d4e1e6932df1e9282683d9c4d7123f29323a2c67
+FROM ruby:4.1.0-alpine3.24@sha256:cca515f22ca9f8ca59a9b628da72b655a61d410508b852bad93496cde9800d4e
 ENV GEM_HOME=/opt/gems
 ENV PATH=$GEM_HOME/bin:$PATH
 
