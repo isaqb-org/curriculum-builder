@@ -4,6 +4,8 @@
 # Local render artifacts.
 *.pdf
 *.html
+# ...but the theme's docinfo files are part of the theme.
+!/html-theme/*.html
 
 # OS / editor cruft.
 .DS_Store

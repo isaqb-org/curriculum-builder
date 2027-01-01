@@ -162,6 +162,11 @@ render() {
       mkdir -p "$OUT/$HTML_THEME_OUT_DIR"
       cp "$HTML_THEME_DIR/isaqb-theme.js" "$OUT/$HTML_THEME_OUT_DIR/"
     }
+    # Brand tokens from atrium, @imported by the theme CSS
+    [ -f "$OUT/$HTML_THEME_OUT_DIR/isaqb-brand-tokens.css" ] || [ ! -f "$HTML_THEME_DIR/isaqb-brand-tokens.css" ] || {
+      mkdir -p "$OUT/$HTML_THEME_OUT_DIR"
+      cp "$HTML_THEME_DIR/isaqb-brand-tokens.css" "$OUT/$HTML_THEME_OUT_DIR/"
+    }
     [ -f "$OUT/$HTML_THEME_OUT_DIR/favicon.png" ] || [ ! -f "$HTML_THEME_DIR/favicon.png" ] || {
       mkdir -p "$OUT/$HTML_THEME_OUT_DIR"
       cp "$HTML_THEME_DIR/favicon.png" "$OUT/$HTML_THEME_OUT_DIR/"
@@ -183,7 +188,11 @@ render() {
       -a docinfodir="$HTML_THEME_DIR" \
       -a docinfo=shared \
       -a iconfont-remote! \
+      -a iconfont-name="$(basename "$HTML_CSS" .css)" \
+      -a nofooter \
       -a "document-version=$docver"
+    # icons=font makes Asciidoctor link an icon-font stylesheet ({stylesdir}/{iconfont-name}.css).
+    # The theme draws the admonition icons itself, so that link points to the theme stylesheet.
     # shellcheck disable=SC2086 # intentional word-splitting: *_OPTS may hold multiple CLI flags
     set -- "$@" $ASCIIDOCTOR_COMMON_OPTS $ASCIIDOCTOR_HTML_OPTS
     asciidoctor -r "$LG_OVERVIEW_RB" \

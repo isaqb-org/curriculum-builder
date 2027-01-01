@@ -89,8 +89,7 @@ jobs:
           platforms: linux/amd64,linux/arm64
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          # Themes track main and are re-cloned each build (their RUN layer is
-          # not content-addressed); gem layers cache across runs.
+          # Gem layers cache across runs.
           cache-from: type=gha
           cache-to: type=gha,mode=max
           provenance: false

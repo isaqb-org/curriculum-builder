@@ -1,5 +1,8 @@
 # Keep the build context minimal. Only the Dockerfile's COPY targets are needed:
-#   extensions/, build.sh, build.config
+#   extensions/, html-theme/, pdf-theme/, build.sh, build.config
+**/.DS_Store
+html-theme/README.md
+pdf-theme/README.adoc
 .git
 .github
 .gitignore
