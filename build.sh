@@ -84,6 +84,25 @@ format_validity() {
   fi
 }
 
+# Link texts and addresses of the HTML footer (html-theme/docinfo-footer.html) in the language of
+# the document; every language other than DE gets English.
+footer_links() {
+  case "$1" in
+    DE)
+      footer_nav_label="Über diese Website"
+      footer_about="Über iSAQB®";              footer_about_url="https://www.isaqb.org/de/ueber-uns/"
+      footer_imprint="Impressum";              footer_imprint_url="https://www.isaqb.org/de/impressum/"
+      footer_privacy="Datenschutzerklärung";   footer_privacy_url="https://www.isaqb.org/de/datenschutzerklaerung/"
+      ;;
+    *)
+      footer_nav_label="About this site"
+      footer_about="About iSAQB®";             footer_about_url="https://www.isaqb.org/about/"
+      footer_imprint="Imprint";                footer_imprint_url="https://www.isaqb.org/imprint/"
+      footer_privacy="Privacy policy";         footer_privacy_url="https://www.isaqb.org/privacy-policy/"
+      ;;
+  esac
+}
+
 common_attrs() {
   lang=$1; suffix=$2
   file_version="${VERSION}-${lang}"
@@ -191,6 +210,12 @@ render() {
       -a iconfont-name="$(basename "$HTML_CSS" .css)" \
       -a nofooter \
       -a "document-version=$docver"
+    footer_links "$lang"
+    set -- "$@" \
+      -a "footer-nav-label=$footer_nav_label" \
+      -a "footer-about=$footer_about" -a "footer-about-url=$footer_about_url" \
+      -a "footer-imprint=$footer_imprint" -a "footer-imprint-url=$footer_imprint_url" \
+      -a "footer-privacy=$footer_privacy" -a "footer-privacy-url=$footer_privacy_url"
     # icons=font makes Asciidoctor link an icon-font stylesheet ({stylesdir}/{iconfont-name}.css).
     # The theme draws the admonition icons itself, so that link points to the theme stylesheet.
     # shellcheck disable=SC2086 # intentional word-splitting: *_OPTS may hold multiple CLI flags
