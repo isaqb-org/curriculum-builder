@@ -35,5 +35,6 @@ this theme (the curriculum-builder does both):
   `public.isaqb.org`, so local builds, downloaded copies and other sites using this theme send
   nothing.
 - `docinfo-footer.html` (end of `<body>`): the page footer with the version
-  (`{document-version}`, set by the builder), links to About iSAQB, imprint and privacy
-  policy, and the theme script. It expects Asciidoctor's own footer switched off (`nofooter`).
+  (`{document-version}`), links to About iSAQB, imprint and privacy policy (`{footer-*}`:
+  texts and addresses in German or English), and the theme script. The builder sets these
+  attributes. It expects Asciidoctor's own footer switched off (`nofooter`).

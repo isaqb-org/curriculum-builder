@@ -939,39 +939,101 @@ div .details br {
   padding-left: 0.13333em;
 }
 
-/* Footer as on isaqb.org: the version on a Navy band, then the legal links on an Ink bar
-   (docinfo-footer.html). Orange as the hover line and focus ring on the dark grounds. */
+/* Footer as on isaqb.org (brand guide, chapter 07; markup in docinfo-footer.html): a Navy band with
+   the 24° cut and its Orange bar, holding the association's name and the version, then the legal
+   links on an Ink bar. Both line up with the text column. Orange as the hover line and focus ring. */
+#footer, .legal-links {
+  /* the same left and right edge as #content: 100ch, centred, never closer than 32px */
+  padding-inline: max(var(--isaqb-space-32), calc((100% - 100ch) / 2));
+  color: var(--isaqb-white);
+  font-size: var(--isaqb-text-reading); /* ch must be measured at the size of the text column */
+}
+
 #footer {
-  max-width: 100%;
-  background-color: var(--color-footer);
-  padding: var(--space-5) var(--space-5) var(--space-4);
+  --foot-cut: min(220px, 38vw);
+  --foot-lap: calc(var(--foot-cut) * .4467); /* height of the cut */
+  isolation: isolate;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--isaqb-space-16) var(--isaqb-space-40);
+  max-width: none;
+  margin-top: var(--isaqb-space-64);
+  padding-top: calc(var(--foot-lap) + var(--isaqb-space-16));
+  padding-bottom: var(--isaqb-space-40);
+  background: none;
+}
+
+/* the Navy ground; clipped, so the page colour shows in the corner in light and dark mode */
+#footer::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: block;
+  background: var(--color-footer);
+  clip-path: polygon(0 var(--foot-lap), var(--foot-cut) 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* the Orange bar along the cut */
+#footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: var(--foot-cut);
+  aspect-ratio: 300 / 134;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 134'%3E%3Cpath d='M0 112 225 11.5 244.2 24.9 0 134z' fill='%23FD9800'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+
+.footer-org {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 #footer-text {
   color: var(--isaqb-white);
+  font-size: var(--isaqb-text-meta);
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .legal-links {
-  background-color: var(--isaqb-ink);
-  color: var(--isaqb-white);
-  padding: var(--space-3) var(--space-5);
-  font-size: var(--isaqb-text-meta);
-  line-height: 1.5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--isaqb-space-32);
+  padding-block: var(--isaqb-space-12);
+  background: var(--isaqb-ink);
 }
 
-#footer a, .legal-links a {
+.legal-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--isaqb-target);
   color: var(--isaqb-white);
+  font-size: var(--isaqb-text-meta);
+  line-height: 1.5;
   text-decoration-thickness: 1px;
 }
 
-#footer a:hover, .legal-links a:hover {
+.legal-links a:hover {
   color: var(--isaqb-white);
   text-decoration-color: var(--isaqb-orange);
+  text-decoration-thickness: 2px;
 }
 
-#footer :focus-visible, .legal-links :focus-visible {
+.legal-links :focus-visible {
   outline-color: var(--isaqb-orange);
+}
+
+@media (max-width: 840px) {
+  #footer, .legal-links {
+    padding-inline: var(--isaqb-space-16);
+  }
 }
 
 .sect1 {
