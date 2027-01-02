@@ -91,7 +91,8 @@ CI sets the version separately via `RELEASE_VERSION`.
 The HTML footer (version, links) and the Plausible analytics snippet come from the
 `html-theme` docinfo files. The builder switches off Asciidoctor's own footer (`nofooter`);
 the theme footer shows `Version {document-version}`, e.g. `2025.1-EN-20261231` for a release
-or `LocalBuild-EN-20261231` for a local build.
+or `LocalBuild-EN-20261231` for a local build. The links to About iSAQB, imprint and privacy policy
+are German in `DE` documents and English in every other language (`footer_links` in `build.sh`).
 
 ### Markdown output
 
